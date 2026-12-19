@@ -17,5 +17,5 @@ HTML, CSS, JavaScript, Bootstrap 5
 ## Run it
 Open `index.html` in a browser. No server or database needed.
 
-## AI use
-Code was generated with AI assistance (freebuff and Claude) and reviewed by the group.
+
+
