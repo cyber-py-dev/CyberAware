@@ -1,0 +1,670 @@
+/* =========================================================
+   CyberAware - Dark Cyber Security Dashboard Theme
+   Plain CSS only. No frameworks, no build tools.
+   ========================================================= */
+
+/* ---- 1. Theme colors (kept in variables so we reuse them) ---- */
+:root {
+  --bg-dark: #0a0f1c;        /* page background: near-black navy */
+  --card-dark: #111a2e;      /* card surface */
+  --card-dark-2: #16213a;    /* slightly lighter surface (hover) */
+  --accent-green: #00ff9c;   /* main neon green accent */
+  --accent-cyan: #22d3ee;    /* secondary cyan accent */
+  --accent-red: #ff4d6d;     /* wrong answers */
+  --text-main: #e6edf7;      /* normal text */
+  --text-muted: #8a9bb5;     /* secondary text */
+  --border-soft: rgba(34, 211, 238, 0.22);
+  --green-glow: 0 0 14px rgba(0, 255, 156, 0.35);
+  --green-glow-strong: 0 0 22px rgba(0, 255, 156, 0.55);
+  --red-glow: 0 0 14px rgba(255, 77, 109, 0.4);
+}
+
+/* ---- 2. Base page ---- */
+html {
+  scroll-behavior: smooth;      /* anchor links scroll smoothly */
+  scroll-padding-top: 80px;     /* stop the sticky navbar covering section tops */
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;           /* no sideways scroll on small screens */
+}
+
+/* Headings and labels use the mono font (JetBrains Mono) */
+h1, h2, h3, h4, h5, h6,
+.mono-label {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Each section gets breathing space above and below */
+.section-pad {
+  padding-top: 4.5rem;
+  padding-bottom: 4.5rem;
+}
+
+/* Make text selection look neon */
+::selection {
+  background-color: rgba(0, 255, 156, 0.25);
+  color: var(--text-main);
+}
+
+/* ---- 3. Navbar ---- */
+.custom-navbar {
+  background-color: rgba(7, 11, 21, 0.88);          /* dark, slightly see-through */
+  backdrop-filter: blur(10px);                      /* soft blur behind the bar */
+  border-bottom: 1px solid rgba(0, 255, 156, 0.18);
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+}
+
+/* Brand name in neon green with a soft glow */
+.custom-navbar .navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: 0.5px;
+  color: var(--accent-green);
+  text-shadow: 0 0 10px rgba(0, 255, 156, 0.45);
+  transition: text-shadow 0.25s ease;
+}
+
+/* Small shield logo next to the brand name */
+.brand-logo {
+  width: 32px;
+  height: 32px;
+  display: block;
+  filter: drop-shadow(0 0 6px rgba(0, 255, 156, 0.35));
+}
+
+.custom-navbar .navbar-brand:hover {
+  text-shadow: var(--green-glow-strong);
+}
+
+/* Nav links: muted by default, green on hover with a glowing underline */
+.custom-navbar .nav-link {
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-left: 0.4rem;
+  margin-right: 0.4rem;
+  position: relative;
+  transition: color 0.25s ease;
+}
+
+.custom-navbar .nav-link:hover,
+.custom-navbar .nav-link:focus,
+.custom-navbar .nav-link.active {
+  color: var(--accent-green);
+}
+
+/* Small glowing underline that grows on hover */
+.custom-navbar .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 2px;
+  height: 2px;
+  background-color: var(--accent-green);
+  box-shadow: var(--green-glow);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.custom-navbar .nav-link:hover::after,
+.custom-navbar .nav-link:focus::after,
+.custom-navbar .nav-link.active::after {
+  transform: scaleX(1);
+}
+
+/* On small screens the links are stacked, so the underline is not needed */
+@media (max-width: 767.98px) {
+  .custom-navbar .nav-link::after {
+    display: none;
+  }
+}
+
+/* Small screens: give the opened menu links a little padding */
+@media (max-width: 767.98px) {
+  .custom-navbar .nav-link {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+}
+
+/* ---- 4. Home / Hero section ---- */
+#home {
+  position: relative;
+  overflow: hidden;             /* keep the glow inside the section */
+  /* Two soft light glows on top of the dark page colour */
+  background:
+    radial-gradient(circle at 15% 20%, rgba(0, 255, 156, 0.12), transparent 45%),
+    radial-gradient(circle at 85% 70%, rgba(34, 211, 238, 0.12), transparent 45%);
+}
+
+/* Subtle cyber grid layer behind the hero content */
+#home::before {
+  content: "";
+  position: absolute;
+  inset: 0;                     /* stretch to all four edges */
+  background-image:
+    linear-gradient(rgba(34, 211, 238, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+  /* Fade the grid out towards the bottom so text stays easy to read */
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent 90%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent 90%);
+  pointer-events: none;         /* the grid must not block clicks */
+  animation: hero-grid-move 8s linear infinite;   /* grid slides slowly */
+}
+
+/* Slow move of the grid (only transforms/positions, so it stays fast) */
+@keyframes hero-grid-move {
+  from { background-position: 0 0, 0 0; }
+  to   { background-position: 44px 44px, 44px 44px; }
+}
+
+/* Soft moving glow layer on top of the grid, behind the hero text */
+#home::after {
+  content: "";
+  position: absolute;
+  inset: -20%;                 /* bigger than the section so it can move */
+  background:
+    radial-gradient(circle at 30% 35%, rgba(0, 255, 156, 0.14), transparent 32%),
+    radial-gradient(circle at 70% 60%, rgba(34, 211, 238, 0.14), transparent 32%);
+  pointer-events: none;
+  z-index: 0;
+  animation: hero-glow 9s ease-in-out infinite alternate;
+}
+
+/* Slow glow breathing: small move and scale, no layout work */
+@keyframes hero-glow {
+  from { transform: translate(-2%, -2%) scale(1);    opacity: 0.7; }
+  to   { transform: translate(2%, 2%) scale(1.06);   opacity: 1; }
+}
+
+/* Keep the hero content above the grid layer */
+#home .container {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-title {
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--accent-green);
+  text-shadow: 0 0 26px rgba(0, 255, 156, 0.35);
+  font-size: clamp(2.4rem, 7vw, 4.2rem);   /* scales down nicely on 375px */
+}
+
+.hero-tagline {
+  font-size: clamp(1.1rem, 3vw, 1.6rem);
+  font-weight: 500;
+  color: var(--accent-cyan);
+  text-shadow: 0 0 14px rgba(34, 211, 238, 0.35);
+  margin-bottom: 1rem;
+}
+
+.hero-intro {
+  color: var(--text-muted);
+  max-width: 620px;
+  margin-left: auto;
+  margin-right: auto;
+  font-size: 1.05rem;
+}
+
+/* ---- 5. Buttons ---- */
+.btn {
+  border-radius: 10px;
+  font-weight: 600;
+  padding: 0.6rem 1.4rem;
+  letter-spacing: 0.3px;
+  transition: transform 0.2s ease, box-shadow 0.25s ease,
+              background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+/* Main green button with neon glow */
+.btn-accent {
+  background-color: var(--accent-green);
+  color: #04110b;
+  border: 1px solid var(--accent-green);
+  box-shadow: 0 0 12px rgba(0, 255, 156, 0.3);
+}
+
+.btn-accent:hover,
+.btn-accent:focus {
+  background-color: #00e68c;
+  color: #04110b;
+  border-color: #00e68c;
+  box-shadow: var(--green-glow-strong);
+  transform: translateY(-2px);
+}
+
+.btn-accent:active {
+  transform: translateY(0);
+}
+
+/* Secondary green outline button */
+.btn-outline-accent {
+  background-color: transparent;
+  color: var(--accent-green);
+  border: 1px solid var(--accent-green);
+}
+
+.btn-outline-accent:hover,
+.btn-outline-accent:focus {
+  background-color: rgba(0, 255, 156, 0.12);
+  color: var(--accent-green);
+  box-shadow: var(--green-glow);
+  transform: translateY(-2px);
+}
+
+.btn-outline-accent:active {
+  transform: translateY(0);
+}
+
+/* The Start Quiz button is a little bigger */
+#start-quiz-btn {
+  margin-top: 1.2rem;
+  padding: 0.8rem 2.2rem;
+  font-size: 1.05rem;
+  border-radius: 12px;
+  animation: start-glow 2.4s ease-in-out infinite;   /* soft green glow pulse */
+}
+
+/* Gentle pulsing glow around the Start Quiz button */
+@keyframes start-glow {
+  0%, 100% { box-shadow: 0 0 10px rgba(0, 255, 156, 0.3); }
+  50%      { box-shadow: 0 0 24px rgba(0, 255, 156, 0.65), 0 0 6px rgba(0, 255, 156, 0.5); }
+}
+
+/* ---- 6. Info cards on the home section ---- */
+.info-card {
+  background-color: var(--card-dark);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.info-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(0, 255, 156, 0.55);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 18px rgba(0, 255, 156, 0.15);
+}
+
+.info-card .card-title {
+  color: var(--accent-cyan);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.info-card .card-text {
+  color: var(--text-muted);
+  margin-bottom: 0;
+  font-size: 0.95rem;
+}
+
+/* ---- 7. Quiz cards (wrapper for all three quiz screens) ---- */
+.quiz-card {
+  background-color: var(--card-dark);
+  border: 1px solid rgba(0, 255, 156, 0.22);
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+}
+
+.mono-label {
+  color: var(--accent-cyan);
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Screen titles ("Quiz Result", "Review Wrong Answers") use a heading size */
+.quiz-card h2.mono-label {
+  font-size: clamp(1.15rem, 3vw, 1.45rem);
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+/* Timer badge: green by default */
+.timer-badge {
+  color: var(--accent-green);
+  background-color: rgba(0, 255, 156, 0.08);
+  border: 1px solid rgba(0, 255, 156, 0.4);
+  border-radius: 8px;
+  padding: 0.25rem 0.7rem;
+  text-transform: none;
+  transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+/* Timer under 10 seconds: turn red and pulse (JavaScript adds this class) */
+.timer-low {
+  color: var(--accent-red) !important;
+  border-color: var(--accent-red) !important;
+  background-color: rgba(255, 77, 109, 0.12) !important;
+  text-shadow: 0 0 8px rgba(255, 77, 109, 0.6);
+  animation: low-time-pulse 1s ease-in-out infinite;
+}
+
+/* Simple fade pulse for the low timer */
+@keyframes low-time-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.55; }
+}
+
+/* Progress bar */
+.progress {
+  background-color: #1a243d;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  background: linear-gradient(90deg, var(--accent-green), var(--accent-cyan));
+  box-shadow: 0 0 10px rgba(0, 255, 156, 0.4);
+  border-radius: 999px;
+  transition: width 0.35s ease;    /* width changes glide smoothly */
+}
+
+/* Question text */
+.question-text {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(1.15rem, 3vw, 1.4rem);
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 1.2rem;
+  animation: answer-fade-in 0.35s ease backwards;   /* fade in */
+}
+
+/* ---- 8. Answer buttons ---- */
+/* Any button inside the answers container becomes an answer choice */
+#answers-container .btn {
+  width: 100%;
+  text-align: left;
+  background-color: var(--card-dark-2);
+  color: var(--text-main);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  font-weight: 500;
+  white-space: normal;              /* long answers wrap on small screens */
+  box-shadow: none;
+  /* New buttons are created for every question, so this plays each time.
+     "backwards" keeps the start state during the delay and lets hover work after. */
+  animation: answer-fade-in 0.35s ease backwards;
+}
+
+/* Stagger the 4 answers a little so they appear one after another */
+#answers-container .btn:nth-child(1) { animation-delay: 0s; }
+#answers-container .btn:nth-child(2) { animation-delay: 0.06s; }
+#answers-container .btn:nth-child(3) { animation-delay: 0.12s; }
+#answers-container .btn:nth-child(4) { animation-delay: 0.18s; }
+
+/* Simple fade and small upward slide */
+@keyframes answer-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Hover: cyan border and a small lift (only when the button is still active) */
+#answers-container .btn:not(:disabled):hover,
+#answers-container .btn:not(:disabled):focus {
+  background-color: #1a2742;
+  border-color: var(--accent-cyan);
+  color: var(--text-main);
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.25);
+  transform: translateY(-2px);
+}
+
+/* Selected state: green border and glow (JavaScript adds .selected) */
+#answers-container .btn.selected {
+  background-color: rgba(0, 255, 156, 0.1);
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+  box-shadow: var(--green-glow);
+}
+
+/* Correct state: green fill (JavaScript adds .correct) */
+#answers-container .btn.correct {
+  background-color: rgba(0, 255, 156, 0.18);
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+  box-shadow: var(--green-glow);
+  font-weight: 600;
+}
+
+/* Wrong state: red fill (JavaScript adds .wrong) */
+#answers-container .btn.wrong {
+  background-color: rgba(255, 77, 109, 0.16);
+  border-color: var(--accent-red);
+  color: var(--accent-red);
+  box-shadow: var(--red-glow);
+  font-weight: 600;
+}
+
+/* Locked answers (after choosing or when time is up) must not look clickable */
+#answers-container .btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+/* ---- 9. Result screen ---- */
+.result-score,
+.result-percent {
+  font-size: 1.15rem;
+  color: var(--text-main);
+  margin-bottom: 0.4rem;
+}
+
+/* Make the score numbers bigger and neon */
+#score-text,
+#percentage-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent-green);
+  text-shadow: 0 0 12px rgba(0, 255, 156, 0.45);
+}
+
+#result-message {
+  color: var(--accent-cyan);
+  font-size: 1.05rem;
+  margin-top: 0.8rem;
+  margin-bottom: 0;
+}
+
+/* ---- 10. Review screen ---- */
+/* Each wrong-answer card JavaScript puts in the review container */
+.review-card {
+  background-color: var(--card-dark-2);
+  border: 1px solid var(--border-soft);
+  border-left: 4px solid var(--accent-red);
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.review-card:hover {
+  border-color: var(--accent-cyan);
+  border-left-color: var(--accent-red);
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.15);
+}
+
+/* "Perfect score" card: green left edge instead of red */
+.review-card.perfect {
+  border-left-color: var(--accent-green);
+}
+
+.review-card.perfect:hover {
+  border-color: rgba(0, 255, 156, 0.55);
+  border-left-color: var(--accent-green);
+  box-shadow: 0 0 14px rgba(0, 255, 156, 0.15);
+}
+
+/* Text lines inside a review card */
+.review-card p,
+.review-card h5,
+.review-card h6 {
+  margin-bottom: 0.35rem;
+  font-size: 0.95rem;
+}
+
+.review-card p:last-child {
+  margin-bottom: 0;
+}
+
+/* Common helper classes for wrong / right text in the review */
+.review-question,
+.review-label {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.review-correct {
+  color: var(--accent-green);
+}
+
+.review-wrong {
+  color: var(--accent-red);
+}
+
+/* ---- 11. Empty-state / error message area ---- */
+.alert-custom {
+  background-color: rgba(255, 77, 109, 0.1);
+  color: var(--accent-red);
+  border: 1px solid var(--accent-red);
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 0 12px rgba(255, 77, 109, 0.2);
+}
+
+/* ---- 12. About section ---- */
+.section-title {
+  color: var(--accent-green);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  text-shadow: 0 0 16px rgba(0, 255, 156, 0.3);
+}
+
+.about-text {
+  color: var(--text-muted);
+  font-size: 1.02rem;
+}
+
+/* Technologies list: simple green square bullets */
+.tech-list {
+  color: var(--text-main);
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 0;
+}
+
+.tech-list li {
+  padding: 0.45rem 0.9rem;
+  margin-bottom: 0.5rem;
+  background-color: var(--card-dark);
+  border: 1px solid var(--border-soft);
+  border-left: 3px solid var(--accent-green);
+  border-radius: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.95rem;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.tech-list li:hover {
+  background-color: var(--card-dark-2);
+  border-color: rgba(0, 255, 156, 0.5);
+}
+
+/* Group member cards */
+.member-card {
+  background-color: var(--card-dark);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.member-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 255, 156, 0.55);
+  box-shadow: 0 0 18px rgba(0, 255, 156, 0.15);
+}
+
+.member-name {
+  font-weight: 600;
+  font-size: 1.05rem;
+  margin-bottom: 0.3rem;
+}
+
+.member-reg {
+  color: var(--accent-cyan);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.9rem;
+  margin-bottom: 0;
+}
+
+/* ---- 13. Footer ---- */
+.custom-footer {
+  background-color: #070b15;
+  color: var(--text-muted);
+  padding: 1.4rem 0;
+  border-top: 1px solid rgba(0, 255, 156, 0.18);
+  font-size: 0.9rem;
+}
+
+/* ---- 14. Small screens (375px mobile) ---- */
+@media (max-width: 575.98px) {
+  .section-pad {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+
+  #home {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .hero-intro {
+    font-size: 0.98rem;
+  }
+
+  /* Less inner padding so the quiz card fits a 375px screen */
+  .quiz-card .card-body {
+    padding: 1.1rem !important;
+  }
+
+  .question-text {
+    font-size: 1.08rem;
+  }
+
+  #answers-container .btn {
+    padding: 0.7rem 0.85rem;
+    font-size: 0.95rem;
+  }
+
+  /* Buttons stack full width on mobile */
+  #start-quiz-btn {
+    width: 100%;
+  }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
